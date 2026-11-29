@@ -22,6 +22,9 @@ export const colorsNames = [
 ] as const
 export const colorsSteps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
 
+export type BaseComponentColorsNames = (typeof colorsNames)[number];
+export type BaseComponentColorsSteps = (typeof colorsSteps)[number];
+
 export type BaseComponentColors = `${(typeof colorsNames)[number]}-${(typeof colorsSteps)[number]}`
 export type BaseComponentSpacings = BaseComponentSizeSystem
 
