@@ -1,5 +1,6 @@
 @use "../foundations/colors/index" as *;
 @use "../foundations/spacing" as *;
+@use "../foundations/border";
 
 @include color-tokens;
 @include spacing-tokens;
