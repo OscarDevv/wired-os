@@ -59,3 +59,11 @@ $borders-styles: dotted, dashed, solid, double, groove, ridge;
     }
   }
 }
+
+@each $name in map.keys($semantic-colors) {
+  @each $step in $steps {
+    .border-#{$name}-#{$step} {
+      border-color: c($name, $step);
+    }
+  }
+}
