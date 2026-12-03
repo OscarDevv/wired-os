@@ -7,15 +7,7 @@ const meta = {
 
   args: {
     as: "div",
-    children: "Hello World!",
-    styles: {
-      color: "neutral-950",
-      background: "secondary-200",
-      p: "md",
-      m: "md",
-      border: "sm solid secondary-300",
-      borderRadius: "sm"
-    }
+    children: "Hello World!"
   },
 
   argTypes: {
@@ -43,9 +35,9 @@ const meta = {
       }
     },
 
-    styles: {
-      control: "object",
-      description: "Defines the component's visual styles.",
+    unstyled: {
+      control: "boolean",
+      description: "Removes all classes and DOM styles.",
       table: {
         category: "Appearance"
       }
