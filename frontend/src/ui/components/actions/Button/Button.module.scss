@@ -80,20 +80,20 @@ $sizes: (
   sm: (
     px: 4px,
     py: 8px,
-    fs: 12px
+    fs: 12px,
   ),
 
   md: (
     px: 6px,
     py: 12px,
-    fs: 14px
+    fs: 14px,
   ),
 
   lg: (
     px: 8px,
     py: 16px,
-    fs: 16px
-  )
+    fs: 16px,
+  ),
 );
 
 @each $size, $data in $sizes {

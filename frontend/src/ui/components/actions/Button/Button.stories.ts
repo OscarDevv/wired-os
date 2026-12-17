@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button } from ".";
-import M from "../../BaseComponent/BaseComponent.stories";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Button } from "."
+import M from "../../BaseComponent/BaseComponent.stories"
 
 const meta = {
   title: "Components/Actions/Button",
@@ -11,33 +11,33 @@ const meta = {
     variant: "solid",
     colorScheme: "primary",
     size: "md",
-    disabled: false
+    disabled: false,
   },
 
   argTypes: {
-    ...M.argTypes
-  }
+    ...M.argTypes,
+  },
 } satisfies Meta<typeof Button>
 
-export default meta;
-type Story = StoryObj<typeof meta>;
+export default meta
+type Story = StoryObj<typeof meta>
 
 export const Solid: Story = {}
 
 export const Outlined: Story = {
   args: {
-    variant: "outlined"
-  }
+    variant: "outlined",
+  },
 }
 
 export const Subtle: Story = {
   args: {
-    variant: "subtle"
-  }
+    variant: "subtle",
+  },
 }
 
 export const Text: Story = {
   args: {
-    variant: "text"
-  }
+    variant: "text",
+  },
 }
