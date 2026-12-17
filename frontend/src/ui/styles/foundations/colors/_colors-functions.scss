@@ -50,3 +50,9 @@ $colors: ();
 
   @return map.get($scale, $step);
 }
+
+@function tc($background-color, $when-light, $when-dark) {
+  @return color-contract(
+    #{$background-color} vs #{$when-light}, #{$when-dark}
+  );
+}
