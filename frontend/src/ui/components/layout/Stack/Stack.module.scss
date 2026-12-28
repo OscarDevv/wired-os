@@ -1,0 +1,78 @@
+@use "sass:map";
+
+$parent-props: (
+  dir: (
+    row,
+    column,
+    row-reverse,
+    column-reverse,
+  ),
+  wrap: (
+    nowrap,
+    wrap,
+    wrap-reverse,
+  ),
+  jc: (
+    flex-start,
+    flex-end,
+    center,
+    space-between,
+    space-around,
+    space-evenly,
+  ),
+  ai: (
+    flex-start,
+    flex-end,
+    center,
+    stretch,
+    baseline,
+  ),
+  ac: (
+    flex-start,
+    flex-end,
+    center,
+    stretch,
+    space-between,
+    space-around,
+  ),
+);
+
+$css-props: (
+  dir: flex-direction,
+  wrap: flex-wrap,
+  jc: justify-content,
+  ai: align-items,
+  ac: align-content,
+);
+
+.stack {
+  display: flex;
+  height: fit-content;
+  width: fit-content;
+
+  &-inline {
+    display: inline-flex;
+  }
+
+  // @each $prop, $values in $parent-props {
+  //   @each $value in $values {
+  //     &-#{$prop}-#{$value} {
+  //       #{$prop}: $value;
+  //     }
+  //   }
+  // }
+
+  @each $short, $values in $parent-props {
+    @each $value in $values {
+      &-#{$short}-#{$value} {
+        #{map.get($css-props, $short)}: $value;
+      }
+    }
+  }
+}
+
+// .stack {
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: center;
+// }

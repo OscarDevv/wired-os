@@ -1,0 +1,118 @@
+@use "sass:map";
+
+@use "../../../styles/foundations/colors/index" as *;
+
+@mixin button-base($color-name) {
+  cursor: pointer;
+  outline: 4px solid transparent;
+  transition: all 0.2s;
+
+  &:focus {
+    outline-color: c($color-name, 200);
+  }
+}
+
+@each $color in $colors-names {
+  .button-color-#{$color} {
+    $color-400: c($color, 400);
+    $color-500: c($color, 500);
+    $color-600: c($color, 600);
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed !important;
+    }
+
+    &.button-variant-solid {
+      @include button-base($color);
+
+      background: $color-400;
+      color: contrast-color($color-400);
+      border: 2px solid $color-500;
+
+      &:hover {
+        background: $color-500;
+        color: contrast-color($color-500);
+        border-color: $color-600;
+      }
+    }
+
+    &.button-variant-outlined {
+      @include button-base($color);
+
+      background: transparent;
+      color: $color-400;
+      border: 2px solid $color-400;
+
+      &:hover {
+        background: $color-400;
+        color: contrast-color($color-400);
+      }
+    }
+
+    &.button-variant-subtle {
+      @include button-base($color);
+
+      background: color-mix(in oklch, $color-400 15%, transparent);
+      color: $color-500;
+      border: 2px solid transparent;
+
+      &:hover {
+        background: color-mix(in oklch, $color-400 25%, transparent);
+      }
+    }
+
+    &.button-variant-text {
+      @include button-base($color);
+
+      background: transparent;
+      color: $color-500;
+      border: 2px solid transparent;
+
+      &:hover {
+        background: color-mix(in oklch, $color-400 15%, transparent);
+      }
+    }
+  }
+}
+
+$sizes: (
+  sm: (
+    px: 4px,
+    py: 8px,
+    fs: 12px,
+  ),
+
+  md: (
+    px: 6px,
+    py: 12px,
+    fs: 14px,
+  ),
+
+  lg: (
+    px: 8px,
+    py: 16px,
+    fs: 16px,
+  ),
+);
+
+@each $size, $data in $sizes {
+  .button-size-#{$size} {
+    padding: map.get($data, px) map.get($data, py);
+    font-size: map.get($data, fs);
+  }
+}
+
+.button-rounded {
+  &-default {
+    border-radius: 4px;
+  }
+
+  &-pill {
+    border-radius: 999px;
+  }
+
+  &-square {
+    border-radius: 0px;
+  }
+}
